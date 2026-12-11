@@ -54,3 +54,35 @@ def same_result(pred_rows, gold_rows, ordered: bool) -> bool:
     if ordered:
         return p == g
     return Counter(p) == Counter(g)
+
+
+def same_result_any_column_order(pred_rows, gold_rows, ordered: bool) -> bool:
+    """Secondary metric: like same_result, but the columns may come in any order, as in the
+    official Spider test-suite evaluation (Zhong et al., 2020), which accepts a column permutation."""
+    if same_result(pred_rows, gold_rows, ordered):
+        return True
+    if pred_rows is None or gold_rows is None or len(pred_rows) != len(gold_rows) or not gold_rows:
+        return False
+    p = [tuple(_norm(v) for v in r) for r in pred_rows]
+    g = [tuple(_norm(v) for v in r) for r in gold_rows]
+    k = len(g[0])
+    if any(len(r) != k for r in p):
+        return False
+    gcols = [Counter(r[i] for r in g) for i in range(k)]
+    pcols = [Counter(r[j] for r in p) for j in range(k)]
+    options = [[j for j in range(k) if pcols[j] == gcols[i]] for i in range(k)]
+
+    def perms(i, used):
+        if i == k:
+            yield []
+            return
+        for j in options[i]:
+            if j not in used:
+                for rest in perms(i + 1, used | {j}):
+                    yield [j] + rest
+
+    for perm in perms(0, frozenset()):
+        q = [tuple(r[j] for j in perm) for r in p]
+        if (q == g) if ordered else (Counter(q) == Counter(g)):
+            return True
+    return False

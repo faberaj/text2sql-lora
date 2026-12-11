@@ -1,0 +1,14 @@
+r32_lr2e-4_e1_dev.jsonl: 331 wrong of 1034
+  invalid SQL                        97  (29.3% of failures)
+  column order only                  23  ( 6.9% of failures)
+  duplicate rows                     18  ( 5.4% of failures)
+  wrong join path                    72  (21.8% of failures)
+  wrong table or column              55  (16.6% of failures)
+  wrong aggregation or grouping      21  ( 6.3% of failures)
+  wrong condition value              29  ( 8.8% of failures)
+  wrong ordering or limit             3  ( 0.9% of failures)
+  other                              13  ( 3.9% of failures)
+      invalid: unknown or ambiguous column    90
+      invalid: unknown table                   5
+      invalid: other runtime error             2
+  failures where the gold query returns no rows: 9
