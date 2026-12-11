@@ -23,3 +23,11 @@ Real dates. Each entry: what was asked, what was tried, what came out, and what 
 - **Tried:** a 9-step smoke run, then inspected the processed dataset and one collated batch.
 - **Came out:** the trainer reported 1,728 rows instead of 7,000, because packing was on by default: several examples were concatenated into 2,048-token sequences. In this environment there is no FlashAttention 2 or xFormers, so I could not confirm that attention stays inside each packed example. Separately, the loss mask is right: in a sample of 233 tokens, only the 13 SQL tokens carry loss.
 - **Decision:** packing off and group_by_length on, so each example is its own sequence and padding stays low. No example exceeds 2,048 tokens (median 366, p99 1,814), so nothing is truncated.
+
+## 2026-12-11 · First LoRA run on dev (r=16, lr 2e-4, 1 epoch, seed 3407)
+
+- **Asked:** does one epoch of LoRA on Spider train help on unseen dev databases?
+- **Tried:** LoRA r=16 on the attention and MLP projections, 18.5M trainable parameters (1.18%), 438 steps of 16 examples, 17 minutes on the RTX 4060. Final train loss 0.145.
+- **Came out:** dev EX 66.7% (95% CI 63.8 to 69.5) against 54.8% for the base model: +11.9 points, paired 95% CI +9.0 to +14.9. Queries that fail to run fell from 26.2% to 11.6%. The biggest gains are set operations (26.2% to 50.0%), hard (45.7% to 64.9%) and nested queries (36.1% to 49.4%). Joins stay the weakest group (52.7%).
+- **Caution:** this is dev, the selection set. The hypothesis is decided only on test, once.
+- **Decision:** a small grid on dev (more epochs, higher rank, lower learning rate) before fixing the configuration for the three seeds.
