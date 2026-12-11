@@ -1,0 +1,6 @@
+base_dev                 {'invented name': 25, 'misspelled real name (underscore or plural)': 9, 'real name, wrong table or alias': 230}
+r32_lr2e-4_e1_dev        {'invented name': 13, 'misspelled real name (underscore or plural)': 14, 'real name, wrong table or alias': 66}
+base_test                {'invented name': 21, 'misspelled real name (underscore or plural)': 12, 'real name, wrong table or alias': 435}
+r32_lr2e-4_e1_test       {'invented name': 28, 'misspelled real name (underscore or plural)': 50, 'real name, wrong table or alias': 141}
+r32_lr2e-4_e1_s1_test    {'invented name': 26, 'misspelled real name (underscore or plural)': 36, 'real name, wrong table or alias': 155}
+r32_lr2e-4_e1_s2_test    {'invented name': 25, 'misspelled real name (underscore or plural)': 36, 'real name, wrong table or alias': 164}

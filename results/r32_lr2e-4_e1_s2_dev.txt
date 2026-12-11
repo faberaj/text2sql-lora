@@ -1,0 +1,29 @@
+
+base_dev.jsonl: EX 54.8%  (95% CI 51.8 to 57.8), n=1034
+  EX with any column order (official test-suite rule): 57.2%  (95% CI 54.2 to 60.2)
+  SQL that failed to run: 271 (26.2%)
+  group_by            53.1%  n=277
+  hardness=easy       77.8%  n=248
+  hardness=extra      37.0%  n=162
+  hardness=hard       45.7%  n=151
+  hardness=medium     51.8%  n=473
+  join                43.4%  n=408
+  nested              36.1%  n=83
+  order_by            57.8%  n=237
+  set_op              26.2%  n=80
+
+r32_lr2e-4_e1_s2_dev.jsonl: EX 67.5%  (95% CI 64.6 to 70.3), n=1034
+  EX with any column order (official test-suite rule): 69.2%  (95% CI 66.4 to 72.1)
+  SQL that failed to run: 122 (11.8%)
+  group_by            69.0%  n=277
+  hardness=easy       84.7%  n=248
+  hardness=extra      48.1%  n=162
+  hardness=hard       65.6%  n=151
+  hardness=medium     65.8%  n=473
+  join                54.2%  n=408
+  nested              49.4%  n=83
+  order_by            66.2%  n=237
+  set_op              55.0%  n=80
+
+Difference (second minus first): +12.7 points (paired 95% CI +9.8 to +15.6)
+Difference with any column order: +12.1 points (paired 95% CI +9.2 to +15.0)

@@ -1,0 +1,15 @@
+base_test.jsonl: 1006 wrong of 2147
+  invalid SQL                       480  (47.7% of failures)
+  column order only                  58  ( 5.8% of failures)
+  duplicate rows                     38  ( 3.8% of failures)
+  wrong join path                   206  (20.5% of failures)
+  wrong table or column              84  ( 8.3% of failures)
+  wrong aggregation or grouping      39  ( 3.9% of failures)
+  wrong condition value              52  ( 5.2% of failures)
+  wrong ordering or limit             6  ( 0.6% of failures)
+  other                              43  ( 4.3% of failures)
+      invalid: unknown or ambiguous column   438
+      invalid: unknown table                  30
+      invalid: other runtime error            10
+      invalid: syntax                          2
+  failures where the gold query returns no rows: 28

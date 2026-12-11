@@ -60,3 +60,23 @@ Real dates. Each entry: what was asked, what was tried, what came out, and what 
   - 10 of the 40 are not clear errors: 3 are the right rows with the columns in another order, 3 are problems in the gold or the comparison (a gold query that compares 'english' in lower case and returns nothing, a gold that returns a count when the question asks for a list, and the same ids returned as text by the gold and as integers by the prediction), and 4 are ambiguous questions where the prediction is a defensible reading.
 - **Metric note:** the pre-registered metric counts a result with the columns in another order as wrong. The official Spider test-suite evaluation (Zhong et al., 2020) accepts any column order. I keep the pre-registered metric as the primary one, unchanged, and add the official rule as a secondary metric, reported next to it. On dev the secondary metric is 57.2% for the base and 70.2% for the chosen model; the paired gain is the same (+13.1 against +13.2). Both are added before any test run.
 - **Next idea (not in this study):** two of the remaining error types point to the prompt, not the training: values in the wrong case and invented columns. Adding a few example values per column to the schema text is a known remedy. It would be a new, separately pre-registered comparison, not a change to this one.
+
+## 2026-12-11 · Test, once: H1 holds
+
+- **Asked:** the pre-registered H1, on the 2,147 held-out test questions (40 databases never seen in training or dev).
+- **Tried:** scripts/final_runs.sh, as committed before the run: seeds 1 and 2 of the fixed configuration, then one generation on test for the base model and the three seeds, then one scoring.
+- **Came out:**
+
+  | | Base | LoRA, 3 seeds (mean, sd) | Per seed |
+  |---|---|---|---|
+  | Test EX (primary) | 53.1% (51.0 to 55.2) | **65.7%** (sd 0.6) | 65.4, 66.4, 65.4 |
+  | Gain, paired 95% CI | | **+12.6** (sd 0.6) | +12.2 (10.2 to 14.3), +13.3 (11.2 to 15.3), +12.2 (10.2 to 14.3) |
+  | Test EX, any column order | 55.8% | 69.6% (sd 0.7) | 69.4, 70.3, 69.0 |
+  | SQL that fails to run | 22.4% | 10.9% | 10.9, 10.5, 11.2 |
+
+  By group, base against the mean of the three seeds: easy 79.5 to 85.9, medium 47.3 to 61.9, hard 50.4 to 64.4, extra 35.9 to 49.6; joins 37.2 to 50.2, GROUP BY 44.0 to 58.0, set operations 37.6 to 55.4, ORDER BY 52.5 to 69.9, nested 54.4 to 60.6 (n=169, the smallest gain).
+- **Verdict:** H1 holds. Every seed beats the base by more than 5 points, and every paired interval is above zero (lowest bound +10.2).
+- **Seeds against the grid:** on dev the three seeds span 65.3 to 68.0, wider than every difference in the grid (at most 1.3). The grid could not separate its configurations, and a single-seed grid is not enough to tune at this scale. The seed picked as best on dev (3407) is not the best on test, as expected when the pick is within noise.
+- **Error analysis on test:** the rules agree with a hand reading of 40 failures on 25 of 40, fewer than on dev, because the rules often blame the join or the column when the real problem is the grouping or a missing condition. In the 40, 30 are clear errors: half are schema linking, 6 are conditions (3 of them a stored value written differently, like 'Stanford' for 'Stanford University'), 4 are grouping and 3 are DISTINCT. 10 are not clear errors: 3 column order, 5 problems in the gold (one sorts descending when the question asks ascending, one returns no rows, one sums every box and then keeps one row), and 2 defensible readings.
+- **A new error the training introduced:** I split the 'no such column/table' errors by kind (scripts/unknown_names.py). On test, a real name used with the wrong table or alias falls from 435 (base) to 141 to 164 (seeds), which is most of the gain. But a real name **misspelled** rises from 12 to 36 to 50. Most of it is one table: in pilot_1 the model writes `pilot_skills` for `PilotSkills` in 25 to 38 of 82 questions, where the base did it once; and `detentions` for `Detention`. Spider train names are mostly snake_case, so the fine-tuned model learned that habit and applies it to names it should copy.
+- **Next ideas (each a new pre-registered comparison):** example values per column in the prompt (stored values in the wrong form), training copies with renamed schemas in mixed case (the naming habit), and a check that rejects a query with names absent from the schema and asks again.
