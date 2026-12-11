@@ -1,0 +1,12 @@
+
+base_dev.jsonl: EX 54.8%  (95% CI 51.8 to 57.8), n=1034
+  SQL that failed to run: 271 (26.2%)
+  group_by            53.1%  n=277
+  hardness=easy       77.8%  n=248
+  hardness=extra      37.0%  n=162
+  hardness=hard       45.7%  n=151
+  hardness=medium     51.8%  n=473
+  join                43.4%  n=408
+  nested              36.1%  n=83
+  order_by            57.8%  n=237
+  set_op              26.2%  n=80
