@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 runs_*.log
+unsloth_compiled_cache/

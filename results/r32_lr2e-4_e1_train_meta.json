@@ -1,0 +1,15 @@
+{
+  "run": "r32_lr2e-4_e1",
+  "r": 32,
+  "alpha": null,
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "seed": 3407,
+  "batch": 4,
+  "accum": 4,
+  "max_len": 2048,
+  "base": "unsloth/Qwen2.5-Coder-1.5B-Instruct-bnb-4bit",
+  "n_train": 7000,
+  "train_runtime_s": 1062.3183,
+  "train_loss": 0.13807045052584993
+}
