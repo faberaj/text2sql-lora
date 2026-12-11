@@ -16,3 +16,10 @@ Real dates. Each entry: what was asked, what was tried, what came out, and what 
 - **Came out:** dev EX 54.8% (95% CI 51.8 to 57.8). 26.2% of the predictions do not run, and the most common errors are columns and tables that do not exist (schema linking). Weakest: set operations 26.2%, nested 36.1%, extra hard 37.0%.
 - **Note:** my reimplementation of Spider hardness matches the official dev counts for easy (248) but not exactly for the rest (medium 473 vs 446, hard 151 vs 174, extra 162 vs 166). Hardness is a breakdown, not the decision metric.
 - **Decision:** the first fine-tuning run targets schema linking: train on Spider train with the same prompt, loss only on the SQL.
+
+## 2026-12-11 · Training check before the first full run
+
+- **Asked:** does the training set reach the model the way the plan says?
+- **Tried:** a 9-step smoke run, then inspected the processed dataset and one collated batch.
+- **Came out:** the trainer reported 1,728 rows instead of 7,000, because packing was on by default: several examples were concatenated into 2,048-token sequences. In this environment there is no FlashAttention 2 or xFormers, so I could not confirm that attention stays inside each packed example. Separately, the loss mask is right: in a sample of 233 tokens, only the 13 SQL tokens carry loss.
+- **Decision:** packing off and group_by_length on, so each example is its own sequence and padding stays low. No example exceeds 2,048 tokens (median 366, p99 1,814), so nothing is truncated.

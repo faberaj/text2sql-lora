@@ -53,7 +53,7 @@ def main():
         learning_rate=args.lr, lr_scheduler_type="cosine", warmup_ratio=0.03,
         logging_steps=10, save_strategy="no", report_to="tensorboard",
         logging_dir=str(out / "tb"), seed=args.seed, max_length=args.max_len,
-        completion_only_loss=True, bf16=True, optim="adamw_8bit",
+        completion_only_loss=True, packing=False, group_by_length=True, bf16=True, optim="adamw_8bit",
     )
     trainer = SFTTrainer(model=model, processing_class=tok, train_dataset=ds, args=cfg)
     stats = trainer.train()
