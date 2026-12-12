@@ -38,6 +38,7 @@ The adapter was merged into the 16-bit base and imported into Ollama at three pr
 
 - **q8_0 is free.** It halves the size and loses nothing measurable.
 - **q4_K_M costs about 2 points,** almost all of it as extra SQL that fails to run (9.4% becomes 14.4%).
+- **For context, a larger model of the same family wins.** Qwen2.5-Coder-7B, used zero-shot (4-bit, 4.7 GB), scores 77.0% on dev, 9.0 points above the fine-tuned 1.5B model (paired CI 6.3 to 11.7). Fine-tuning closed 59% of the gap between the small and the large model, with a model about a third of the size.
 - **The first import crashed Ollama.** The cause and the fix are in [DEBUGGING.md](DEBUGGING.md), along with four other real problems from this project.
 
 Full record: [PREREGISTRATION.md](PREREGISTRATION.md) (written before any model ran) and [RESEARCH_LOG.md](RESEARCH_LOG.md) (every step, with what was decided and why).

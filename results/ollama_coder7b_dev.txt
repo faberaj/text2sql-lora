@@ -1,0 +1,29 @@
+
+base_dev.jsonl: EX 54.8%  (95% CI 51.8 to 57.8), n=1034
+  EX with any column order (official test-suite rule): 57.2%  (95% CI 54.2 to 60.2)
+  SQL that failed to run: 271 (26.2%)
+  group_by            53.1%  n=277
+  hardness=easy       77.8%  n=248
+  hardness=extra      37.0%  n=162
+  hardness=hard       45.7%  n=151
+  hardness=medium     51.8%  n=473
+  join                43.4%  n=408
+  nested              36.1%  n=83
+  order_by            57.8%  n=237
+  set_op              26.2%  n=80
+
+ollama_coder7b_dev.jsonl: EX 77.0%  (95% CI 74.4 to 79.6), n=1034
+  EX with any column order (official test-suite rule): 80.2%  (95% CI 77.7 to 82.6)
+  SQL that failed to run: 39 (3.8%)
+  group_by            66.8%  n=277
+  hardness=easy       91.5%  n=248
+  hardness=extra      58.6%  n=162
+  hardness=hard       75.5%  n=151
+  hardness=medium     76.1%  n=473
+  join                69.9%  n=408
+  nested              66.3%  n=83
+  order_by            78.1%  n=237
+  set_op              63.8%  n=80
+
+Difference (second minus first): +22.1 points (paired 95% CI +19.1 to +25.2)
+Difference with any column order: +23.0 points (paired 95% CI +20.0 to +26.1)

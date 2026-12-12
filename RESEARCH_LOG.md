@@ -103,4 +103,14 @@ Real dates. Each entry: what was asked, what was tried, what came out, and what 
   - q4_K_M costs about 2 points, and under the official rule the interval excludes zero. Almost all of the loss is extra SQL that fails to run, so at 4 bits the model copies schema names less reliably: the same weakness the error analysis found.
   - Generation times were measured while other jobs shared the machine, so they are not reported as a benchmark.
 - **Decision:** serve q8_0.
-- **Reference models:** qwen2.5-coder:7b (zero-shot) got through 857 of the 1,034 dev questions before I stopped it to free the machine, and qwen3.5:9b was not run. Both are context only in the pre-registration, and they are reported when complete.
+
+## 2026-12-11 · A larger model for context
+
+- **Asked:** how does the fine-tuned 1.5B model compare with a larger model from the same family, used zero-shot with the same prompt? The pre-registration lists such models as context, not as part of the hypothesis.
+- **Tried:** qwen2.5-coder:7b in Ollama (4-bit, 4.7 GB), greedy, on dev. The run was stopped once to free the machine and resumed where it stopped; I checked that all 1,034 lines align with dev.json. qwen3.5:9b was not run, to keep the laptop's load reasonable.
+- **Came out:**
+  - The 7B model scores 77.0% (74.4 to 79.6); 80.2% under the official rule.
+  - That is +22.1 over the 1.5B base model and +9.0 (6.3 to 11.7) over the fine-tuned 1.5B model.
+  - Only 3.8% of its SQL fails to run.
+- **Reading:** fine-tuning closed 59% of the gap between the small and the large model ((68.0 - 54.8) / (77.0 - 54.8)), with a model a third of the size at 8 bits (1.6 GB against 4.7 GB). The larger model still wins on accuracy. Fine-tuning the 7B model would be the next comparison; it does not fit in 8 GB for training with this setup.
+- **Not done:** the reference model on test. Dev is enough for context, and no choice depends on it.
