@@ -80,3 +80,27 @@ Real dates. Each entry: what was asked, what was tried, what came out, and what 
 - **Error analysis on test:** the rules agree with a hand reading of 40 failures on 25 of 40, fewer than on dev, because the rules often blame the join or the column when the real problem is the grouping or a missing condition. In the 40, 30 are clear errors: half are schema linking, 6 are conditions (3 of them a stored value written differently, like 'Stanford' for 'Stanford University'), 4 are grouping and 3 are DISTINCT. 10 are not clear errors: 3 column order, 5 problems in the gold (one sorts descending when the question asks ascending, one returns no rows, one sums every box and then keeps one row), and 2 defensible readings.
 - **A new error the training introduced:** I split the 'no such column/table' errors by kind (scripts/unknown_names.py). On test, a real name used with the wrong table or alias falls from 435 (base) to 141 to 164 (seeds), which is most of the gain. But a real name **misspelled** rises from 12 to 36 to 50. Most of it is one table: in pilot_1 the model writes `pilot_skills` for `PilotSkills` in 25 to 38 of 82 questions, where the base did it once; and `detentions` for `Detention`. Spider train names are mostly snake_case, so the fine-tuned model learned that habit and applies it to names it should copy.
 - **Next ideas (each a new pre-registered comparison):** example values per column in the prompt (stored values in the wrong form), training copies with renamed schemas in mixed case (the naming habit), and a check that rejects a query with names absent from the schema and asks again.
+
+## 2026-12-11 · Export to Ollama, and what quantization costs
+
+- **Asked:** does the fine-tuned model keep its accuracy when it is merged, converted to GGUF and served by Ollama at lower precision?
+- **Tried:**
+  - merged the adapter of the final configuration (seed 3407) into the 16-bit base (scripts/export_merged.py);
+  - imported it into Ollama at f16, q8_0 and q4_K_M (scripts/Modelfile);
+  - generated on dev with the same prompt and greedy decoding (src/generate_ollama.py);
+  - compared each against the PyTorch run of the same adapter, paired by question.
+- **Came out:** the first import crashed Ollama's runner. The cause was rope_theta read as 0 (DEBUGGING.md, item 5). After the fix:
+
+  | Ollama model | Size | Dev EX | Against PyTorch (paired 95% CI) | Any column order | SQL that fails to run |
+  |---|---|---|---|---|---|
+  | f16 | 3.1 GB | 67.8% | -0.2 (-2.4, +1.9) | -0.4 (-2.5, +1.6) | |
+  | q8_0 | 1.6 GB | 67.3% | -0.7 (-2.9, +1.5) | -1.0 (-3.1, +1.1) | |
+  | q4_K_M | 1.0 GB | 66.0% | -2.0 (-4.3, +0.2) | **-2.4 (-4.6, -0.3)** | 14.4% (PyTorch 9.4%) |
+
+- **Reading:**
+  - The merge and the conversion cost nothing measurable.
+  - q8_0 halves the size for free.
+  - q4_K_M costs about 2 points, and under the official rule the interval excludes zero. Almost all of the loss is extra SQL that fails to run, so at 4 bits the model copies schema names less reliably: the same weakness the error analysis found.
+  - Generation times were measured while other jobs shared the machine, so they are not reported as a benchmark.
+- **Decision:** serve q8_0.
+- **Reference models:** qwen2.5-coder:7b (zero-shot) got through 857 of the 1,034 dev questions before I stopped it to free the machine, and qwen3.5:9b was not run. Both are context only in the pre-registration, and they are reported when complete.

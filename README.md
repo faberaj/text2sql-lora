@@ -24,6 +24,22 @@ What the error analysis found:
 - About a quarter of the remaining "failures" in a hand-read sample are not model errors: columns in another order, mistakes in the gold query, or ambiguous questions.
 - A one-seed grid over rank, learning rate and epochs was flat: its differences (at most 1.3 points) were smaller than the spread between seeds (2.7 points on dev).
 
+![Training loss](figures/train_loss.png)
+
+## Deployment with Ollama
+
+The adapter was merged into the 16-bit base and imported into Ollama at three precisions. Each one was scored on dev against the PyTorch run of the same model, paired by question:
+
+| Ollama model | Size | Dev execution accuracy | Against PyTorch (paired 95% CI) |
+|---|---|---|---|
+| f16 | 3.1 GB | 67.8% | -0.2 (-2.4 to +1.9) |
+| q8_0 | 1.6 GB | 67.3% | -0.7 (-2.9 to +1.5) |
+| q4_K_M | 1.0 GB | 66.0% | -2.0 (-4.3 to +0.2); -2.4 (-4.6 to -0.3) under the official rule |
+
+- **q8_0 is free.** It halves the size and loses nothing measurable.
+- **q4_K_M costs about 2 points,** almost all of it as extra SQL that fails to run (9.4% becomes 14.4%).
+- **The first import crashed Ollama.** The cause and the fix are in [DEBUGGING.md](DEBUGGING.md), along with four other real problems from this project.
+
 Full record: [PREREGISTRATION.md](PREREGISTRATION.md) (written before any model ran) and [RESEARCH_LOG.md](RESEARCH_LOG.md) (every step, with what was decided and why).
 
 ## Method

@@ -1,0 +1,29 @@
+
+r32_lr2e-4_e1_dev.jsonl: EX 68.0%  (95% CI 65.2 to 70.8), n=1034
+  EX with any column order (official test-suite rule): 70.2%  (95% CI 67.4 to 72.9)
+  SQL that failed to run: 97 (9.4%)
+  group_by            68.2%  n=277
+  hardness=easy       87.9%  n=248
+  hardness=extra      45.7%  n=162
+  hardness=hard       66.9%  n=151
+  hardness=medium     65.5%  n=473
+  join                53.7%  n=408
+  nested              48.2%  n=83
+  order_by            66.7%  n=237
+  set_op              53.8%  n=80
+
+ollama_ft_q8_0_dev.jsonl: EX 67.3%  (95% CI 64.4 to 70.1), n=1034
+  EX with any column order (official test-suite rule): 69.2%  (95% CI 66.4 to 72.1)
+  SQL that failed to run: 121 (11.7%)
+  group_by            62.8%  n=277
+  hardness=easy       89.1%  n=248
+  hardness=extra      41.4%  n=162
+  hardness=hard       64.2%  n=151
+  hardness=medium     65.8%  n=473
+  join                50.2%  n=408
+  nested              51.8%  n=83
+  order_by            63.3%  n=237
+  set_op              48.8%  n=80
+
+Difference (second minus first): -0.7 points (paired 95% CI -2.9 to +1.5)
+Difference with any column order: -1.0 points (paired 95% CI -3.1 to +1.1)
