@@ -58,3 +58,8 @@ python src/errors.py --split test outputs/r32_lr2e-4_e1_test.jsonl
 - One base model and one dataset; Spider's gold queries contain errors, which caps any score.
 - The hardness levels are a reimplementation and differ slightly from the official script.
 - The primary metric is stricter than the official one about column order; both are reported.
+- The larger local models that the pre-registration lists for context (served with Ollama) have not been run yet.
+
+## Data and credits
+
+Spider 1.0 (Yu et al., 2018, "Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task"), CC BY-SA 4.0. The dataset is not included here. The hand-read samples in `results/` quote Spider questions and SQL queries under the same license.
